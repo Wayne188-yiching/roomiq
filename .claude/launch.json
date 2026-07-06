@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "roomiq-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "roomiq", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

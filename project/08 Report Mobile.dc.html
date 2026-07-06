@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,1,400&family=Noto+Sans+TC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css">
+</helmet>
+
+<div style="background: var(--color-bg-surface); padding: 40px 20px; min-height: 100vh; font-family: var(--font-sans); color: var(--color-text-primary);">
+
+  <div style="max-width: 390px; margin: 0 auto;">
+    <div style="text-align: center; font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.14em; margin-bottom: 12px;">SCREEN 08 · MOBILE 390 × 844 · 截圖分享優化</div>
+
+    <!-- Phone-shaped shell (visual guide only, no bezel) -->
+    <div style="width: 390px; background: var(--color-bg-primary); border-radius: 28px; overflow: hidden; box-shadow: 0 20px 60px rgba(31,26,21,0.16), 0 4px 16px rgba(31,26,21,0.08); position: relative;">
+
+      <!-- Status bar -->
+      <div style="padding: 14px 24px 8px; display: flex; justify-content: space-between; align-items: center; font-family: -apple-system, sans-serif; font-size: 15px; font-weight: 600;">
+        <div>9:41</div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="currentColor"><rect x="0" y="4" width="3" height="6" rx="0.5"/><rect x="4" y="2" width="3" height="8" rx="0.5"/><rect x="8" y="0" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="10" rx="0.5" opacity="0.4"/></svg>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><path d="M7 1.5C4.5 1.5 2 3 0 5c2 2 4.5 3.5 7 3.5S12 7 14 5c-2-2-4.5-3.5-7-3.5z" opacity="0.4"/><circle cx="7" cy="5" r="1.5"/></svg>
+          <div style="width: 24px; height: 10px; border: 1px solid currentColor; border-radius: 2px; padding: 1px; position: relative;">
+            <div style="height: 100%; width: 80%; background: currentColor; border-radius: 1px;"></div>
+            <div style="position: absolute; right: -3px; top: 3px; width: 2px; height: 4px; background: currentColor; border-radius: 0 1px 1px 0;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- App header -->
+      <div style="padding: 12px 24px 8px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-family: var(--font-serif); font-size: 20px; font-weight: 500;">Room<span style="color: var(--color-accent-default);">IQ.</span></div>
+        <div style="display: flex; gap: 8px;">
+          <button style="background: var(--color-bg-surface); border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2C2620" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ HERO · TOTAL ============ -->
+      <div style="margin: 8px 20px 0; padding: 24px 22px 20px; background: linear-gradient(160deg, #1F1A15 0%, #2C2620 100%); border-radius: var(--radius-lg); color: var(--color-text-inverse); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #C4A98A 0%, #8B6F5C 40%, #5C4738 60%, #8B6F5C 80%, #C4A98A 100%);"></div>
+        <div style="position: absolute; top: -80px; right: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(196,169,138,0.24), transparent 60%); pointer-events: none;"></div>
+
+        <div style="position: relative;">
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-accent-light); letter-spacing: 0.14em; margin-bottom: 4px;">你的裝修估算</div>
+          <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 400; margin-bottom: 20px;">28 坪 · 日式無印 · 台北</div>
+
+          <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(247,243,238,0.5); letter-spacing: 0.14em; margin-bottom: 4px;">預計總花費</div>
+          <div style="font-family: var(--font-serif); font-size: 52px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; margin-bottom: 6px;">$ 1,180,000</div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 20px;">
+            <span style="background: rgba(92,139,107,0.24); color: #A4D4B4; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: var(--radius-full); letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 5px;"><span style="width: 5px; height: 5px; background: #A4D4B4; border-radius: 50%;"></span>預算充裕</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: rgba(247,243,238,0.6);">± 8%</span>
+          </div>
+
+          <!-- range -->
+          <div style="position: relative; height: 5px; background: rgba(255,255,255,0.08); border-radius: var(--radius-full); margin-bottom: 6px;">
+            <div style="position: absolute; left: 10%; right: 30%; top: 0; height: 100%; background: linear-gradient(90deg, var(--color-accent-light), var(--color-accent-default)); border-radius: var(--radius-full);"></div>
+            <div style="position: absolute; left: 30%; top: -2.5px; width: 10px; height: 10px; background: #fff; border-radius: 50%;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9px; color: rgba(247,243,238,0.45);"><span>$ 1.05M 低</span><span>$ 1.28M 高</span></div>
+        </div>
+      </div>
+
+      <!-- ============ HEALTH ============ -->
+      <div style="margin: 12px 20px 0; padding: 20px 22px; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--color-border-default);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 9px; color: var(--color-accent-default); letter-spacing: 0.14em;">預算健康度</div>
+            <div style="font-family: var(--font-serif); font-size: 20px; font-weight: 400; margin-top: 2px;">整體評估</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-family: var(--font-serif); font-size: 32px; font-weight: 400; line-height: 1; color: var(--color-success);">78</div>
+            <div style="font-family: var(--font-mono); font-size: 9px; color: var(--color-text-tertiary); letter-spacing: 0.06em; margin-top: 2px;">/ 100</div>
+          </div>
+        </div>
+
+        <!-- gauge bar -->
+        <div style="position: relative; height: 10px; border-radius: var(--radius-full); background: linear-gradient(90deg, #8B5C5C 0%, #B88A3E 30%, #5C8B6B 55%, #5C8B6B 100%); margin-bottom: 8px;">
+          <div style="position: absolute; left: 78%; top: -3px; bottom: -3px; width: 3px; background: #2C2620; border-radius: 2px;"></div>
+          <div style="position: absolute; left: 78%; top: -14px; transform: translateX(-50%); background: var(--color-text-primary); color: #fff; font-family: var(--font-mono); font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 600;">你</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 9px; color: var(--color-text-tertiary); margin-bottom: 14px;">
+          <span>超支風險</span>
+          <span>略緊</span>
+          <span>充裕</span>
+        </div>
+
+        <div style="background: var(--color-success-bg); border-left: 3px solid var(--color-success); padding: 12px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+          <div style="font-size: 13px; font-weight: 700; color: var(--color-success); margin-bottom: 4px;">預算充裕 · 做完還有餘裕</div>
+          <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">比同類型案例中位數高 <strong>12%</strong>，做完應該還會剩 <strong>2 萬</strong> 買家具。</div>
+        </div>
+      </div>
+
+      <!-- ============ DISTRIBUTION ============ -->
+      <div style="margin: 12px 20px 0; padding: 20px 22px; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--color-border-default);">
+        <div style="margin-bottom: 16px;">
+          <div style="font-family: var(--font-mono); font-size: 9px; color: var(--color-accent-default); letter-spacing: 0.14em;">錢會花在哪</div>
+          <div style="font-family: var(--font-serif); font-size: 20px; font-weight: 400; margin-top: 2px;">費用分佈</div>
+        </div>
+
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <!-- Donut -->
+          <div style="position: relative; width: 128px; height: 128px; flex-shrink: 0;">
+            <svg width="128" height="128" viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.915" fill="#fff"/>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#8B6F5C" stroke-width="9" stroke-dasharray="35.6 64.4" stroke-dashoffset="25" transform="rotate(-90 21 21)"/>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#C4A98A" stroke-width="9" stroke-dasharray="24.2 75.8" stroke-dashoffset="-10.6" transform="rotate(-90 21 21)"/>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#B88A3E" stroke-width="9" stroke-dasharray="20.3 79.7" stroke-dashoffset="-34.8" transform="rotate(-90 21 21)"/>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#5C6B8B" stroke-width="9" stroke-dasharray="13.2 86.8" stroke-dashoffset="-55.1" transform="rotate(-90 21 21)"/>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#E4DBCC" stroke-width="9" stroke-dasharray="6.7 93.3" stroke-dashoffset="-68.3" transform="rotate(-90 21 21)"/>
+            </svg>
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <div style="font-family: var(--font-mono); font-size: 9px; color: var(--color-text-tertiary); letter-spacing: 0.06em;">合計</div>
+              <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 400;">1.18M</div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0;">
+                <div style="width: 8px; height: 8px; background: #8B6F5C; border-radius: 2px; flex-shrink: 0;"></div>
+                <div style="font-size: 11.5px; font-weight: 500; white-space: nowrap;">客廳+餐廳</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); font-weight: 500;">36%</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+                <div style="width: 8px; height: 8px; background: #C4A98A; border-radius: 2px; flex-shrink: 0;"></div>
+                <div style="font-size: 11.5px; font-weight: 500;">主臥室</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); font-weight: 500;">24%</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+                <div style="width: 8px; height: 8px; background: #B88A3E; border-radius: 2px; flex-shrink: 0;"></div>
+                <div style="font-size: 11.5px; font-weight: 500;">廚房</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); font-weight: 500;">20%</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+                <div style="width: 8px; height: 8px; background: #5C6B8B; border-radius: 2px; flex-shrink: 0;"></div>
+                <div style="font-size: 11.5px; font-weight: 500;">衛浴 × 2</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); font-weight: 500;">13%</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+                <div style="width: 8px; height: 8px; background: #E4DBCC; border-radius: 2px; flex-shrink: 0;"></div>
+                <div style="font-size: 11.5px; font-weight: 500; color: var(--color-text-secondary);">其他</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); font-weight: 500;">7%</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--color-border-subtle); display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 11px; color: var(--color-text-tertiary);">每坪均價</div>
+          <div style="font-family: var(--font-serif); font-size: 16px;">$ 42,143 <span style="font-size: 10px; color: var(--color-success);">↓ 中位數 4%</span></div>
+        </div>
+      </div>
+
+      <!-- ============ CTA STRIP ============ -->
+      <div style="margin: 12px 20px 0;">
+        <a style="display: block; padding: 14px 18px; background: var(--color-accent-default); color: #fff; border-radius: var(--radius-md); text-align: center; font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow-sm);">看完整報告 →</a>
+      </div>
+
+      <!-- ============ WATERMARK / FOOTER ============ -->
+      <div style="margin: 20px 20px 24px; padding: 16px 20px; background: var(--color-bg-surface); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; background: var(--color-text-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-serif); font-size: 16px; font-weight: 500;">R</div>
+          <div>
+            <div style="font-family: var(--font-serif); font-size: 14px; font-weight: 500;">RoomIQ<span style="color: var(--color-accent-default);">.</span></div>
+            <div style="font-family: var(--font-mono); font-size: 9px; color: var(--color-text-tertiary); letter-spacing: 0.08em;">你的裝修，透明估算</div>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--color-accent-default);">roomiq.tw</div>
+          <div style="font-family: var(--font-mono); font-size: 9px; color: var(--color-text-tertiary);">/r/11284</div>
+        </div>
+      </div>
+
+      <!-- Home indicator -->
+      <div style="width: 134px; height: 5px; background: var(--color-text-primary); border-radius: 100px; margin: 0 auto 8px;"></div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em;">↑ 截圖此頁面即可分享 · Watermark 自動帶入品牌</div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

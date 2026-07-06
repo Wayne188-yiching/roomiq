@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Base */
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Signature wood-grain top border used on Report Card / dark Hero.
+   Applied via class="wood-grain-top" — see HANDOFF.md §3. */
+.wood-grain-top {
+  position: relative;
+}
+.wood-grain-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #C4A98A 0%,
+    #8B6F5C 25%,
+    #5C4738 50%,
+    #8B6F5C 75%,
+    #C4A98A 100%
+  );
+}
+
+/* Loading-screen animations — used only under /estimate/loading. */
+@keyframes riq-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(30px, -20px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes riq-drift-2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-40px, 30px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes riq-pulse {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%      { opacity: 0.55; transform: scale(1.15); }
+}
+@keyframes riq-check-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes riq-ellipsis {
+  0%, 20% { opacity: 0.2; }
+  50%     { opacity: 1; }
+  100%    { opacity: 0.2; }
+}
+.riq-anim-drift    { animation: riq-drift    14s ease-in-out infinite; }
+.riq-anim-drift-2  { animation: riq-drift-2  18s ease-in-out infinite; }
+.riq-anim-drift-3  { animation: riq-drift    22s ease-in-out infinite; }
+.riq-anim-pulse    { animation: riq-pulse    2.4s ease-in-out infinite; }
+.riq-anim-check-in { animation: riq-check-in 0.5s ease-out; }
+.riq-anim-ellipsis { animation: riq-ellipsis 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .riq-anim-drift,
+  .riq-anim-drift-2,
+  .riq-anim-drift-3,
+  .riq-anim-pulse,
+  .riq-anim-check-in,
+  .riq-anim-ellipsis {
+    animation: none !important;
+  }
+}
+
+/* Print styles for /r/[id] — HANDOFF §待決定 requirement.
+   Hides the sticky sidebar, chrome, and interactive buttons so the exported PDF
+   is a clean 4-section report. */
+@media print {
+  html, body {
+    background: #fff !important;
+    color: var(--color-text-primary);
+  }
+  .report-nav,
+  .report-sidebar,
+  .no-print {
+    display: none !important;
+  }
+  .report-grid {
+    display: block !important;
+  }
+  section,
+  .rounded-lg,
+  .rounded-xl {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+  /* Report banner: keep the dark banner readable in monochrome printers */
+  .wood-grain-top::before {
+    background: #8B6F5C !important;
+  }
+}

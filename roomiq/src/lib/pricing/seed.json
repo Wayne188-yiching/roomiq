@@ -1,0 +1,26 @@
+{
+  "region": "TW-北部",
+  "currency": "TWD",
+  "unit_note": "1 坪 = 3.30579 m²",
+  "seedDataDisclaimer": "此為 MVP seed 資料，需人工校正。實際費用依現場丈量與設計師選材為準。",
+  "lastUpdated": "2026-Q2",
+  "items": [
+    { "category": "地板", "item": "超耐磨海島型木地板", "unit": "坪", "priceLow": 3500, "priceHigh": 6000, "confidence": "high", "confidencePct": 5, "note": "含工資，不含踢腳板" },
+    { "category": "地板", "item": "SPC 石塑地板", "unit": "坪", "priceLow": 2800, "priceHigh": 4500, "confidence": "high", "confidencePct": 5, "note": "含工資，適合預算緊縮" },
+    { "category": "牆面", "item": "電視主牆木作", "unit": "座", "priceLow": 45000, "priceHigh": 120000, "confidence": "high", "confidencePct": 8, "note": "含隱藏線路，胡桃木染色" },
+    { "category": "牆面", "item": "床頭主牆木作", "unit": "座", "priceLow": 32000, "priceHigh": 88000, "confidence": "med", "confidencePct": 18, "note": "含間接光，木皮 + 亞麻繃布" },
+    { "category": "牆面", "item": "油漆全室重刷", "unit": "坪", "priceLow": 2800, "priceHigh": 3800, "confidence": "high", "confidencePct": 8, "note": "得利乳膠漆，兩底兩面" },
+    { "category": "天花板", "item": "石膏板平頂 + 間接光", "unit": "坪", "priceLow": 4200, "priceHigh": 6500, "confidence": "med", "confidencePct": 15, "note": "含造型退縮" },
+    { "category": "天花板", "item": "純平頂石膏板", "unit": "坪", "priceLow": 2800, "priceHigh": 4000, "confidence": "high", "confidencePct": 10, "note": "無造型，含批土油漆" },
+    { "category": "系統櫃", "item": "系統衣櫃 L 型", "unit": "尺", "priceLow": 9500, "priceHigh": 14500, "confidence": "high", "confidencePct": 5, "note": "EGGER 板材 · 白色霧面 · 含五金" },
+    { "category": "系統櫃", "item": "系統廚具 一字型", "unit": "尺", "priceLow": 14500, "priceHigh": 22000, "confidence": "med", "confidencePct": 18, "note": "含 HI-MACS 檯面，未含三機" },
+    { "category": "系統櫃", "item": "系統廚具 L 型", "unit": "尺", "priceLow": 16500, "priceHigh": 25000, "confidence": "med", "confidencePct": 18, "note": "含 HI-MACS 檯面 + 中島" },
+    { "category": "燈具", "item": "全屋燈具與電路", "unit": "式", "priceLow": 120000, "priceHigh": 240000, "confidence": "high", "confidencePct": 10, "note": "Panasonic 中線材，含迴路重整" },
+    { "category": "衛浴", "item": "磁磚 + 防水兩道", "unit": "坪", "priceLow": 5500, "priceHigh": 8500, "confidence": "high", "confidencePct": 10, "note": "300×600 白磚 · 冠軍" },
+    { "category": "衛浴", "item": "衛浴設備組", "unit": "套", "priceLow": 24000, "priceHigh": 45000, "confidence": "high", "confidencePct": 8, "note": "TOTO 中階系列：馬桶 + 面盆 + 淋浴柱" },
+    { "category": "衛浴", "item": "乾濕分離 + 五金", "unit": "式", "priceLow": 18000, "priceHigh": 32000, "confidence": "med", "confidencePct": 15, "note": "無框玻璃 8mm + 除霧鏡 + 毛巾架" },
+    { "category": "水電", "item": "水電更新 · 三機", "unit": "式", "priceLow": 55000, "priceHigh": 95000, "confidence": "low", "confidencePct": 30, "note": "Bosch 中階組：冰箱 + 洗碗機 + 烘碗機" },
+    { "category": "共用", "item": "拆除 · 清運", "unit": "式", "priceLow": 22000, "priceHigh": 45000, "confidence": "high", "confidencePct": 10, "note": "全屋 · 含垃圾車" },
+    { "category": "共用", "item": "設計費 · 監工", "unit": "%", "priceLow": 3, "priceHigh": 6, "confidence": "med", "confidencePct": 20, "note": "業界慣例 3–6% of total，含丙級以上證照" }
+  ]
+}

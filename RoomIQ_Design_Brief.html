@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomIQ — Claude Design Session Brief</title>
+  <style>
+    :root {
+      --bg: #F7F3EE;
+      --surface: #EDE8E0;
+      --border: #D9D0C4;
+      --muted: #A89E90;
+      --text: #2C2620;
+      --sub: #6B5F55;
+      --accent: #8B6F5C;
+      --accent-light: #C4A98A;
+      --accent-pale: #F0E8DC;
+      --green: #5C8B6B;
+      --green-bg: #EEF4EF;
+      --red: #8B5C5C;
+      --red-bg: #F4EEEE;
+      --blue: #5C6B8B;
+      --blue-bg: #ECEEF4;
+      --font: 'Helvetica Neue', 'Noto Sans TC', Arial, sans-serif;
+      --mono: 'Menlo', 'Courier New', monospace;
+      --r: 8px;
+      --r-lg: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* Header */
+    .hd {
+      background: var(--text);
+      color: var(--bg);
+      padding: 48px 72px 40px;
+    }
+    .hd .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .hd h1 {
+      font-size: 36px;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .hd h1 strong { color: var(--accent-light); font-weight: 700; }
+    .hd p {
+      font-size: 15px;
+      color: rgba(247,243,238,0.6);
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* Body */
+    .body { max-width: 900px; margin: 0 auto; padding: 52px 72px; }
+
+    /* Section */
+    .sec { margin-bottom: 56px; }
+    .sec-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Callout box */
+    .callout {
+      border-radius: var(--r-lg);
+      padding: 20px 24px;
+      margin-bottom: 14px;
+    }
+    .callout.primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .callout.primary p { color: rgba(247,243,238,0.85); font-size: 14px; line-height: 1.75; }
+    .callout.primary code {
+      background: rgba(255,255,255,0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .callout.warn {
+      background: var(--red-bg);
+      border: 1px solid #D4B8B8;
+    }
+    .callout.warn h4 { color: var(--red); font-size: 12px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .callout.warn p { color: var(--sub); font-size: 13px; }
+    .callout.ok {
+      background: var(--green-bg);
+      border: 1px solid #B8D4C0;
+    }
+    .callout.ok h4 { color: var(--green); font-size: 12px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .callout.ok p { color: var(--sub); font-size: 13px; }
+    .callout.info {
+      background: var(--blue-bg);
+      border: 1px solid #B8C0D4;
+    }
+    .callout.info h4 { color: var(--blue); font-size: 12px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .callout.info p { color: var(--sub); font-size: 13px; }
+
+    /* Prompt block */
+    .prompt-block {
+      background: #1A1614;
+      border-radius: var(--r-lg);
+      padding: 28px 32px;
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .prompt-block .label {
+      position: absolute;
+      top: -10px; left: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 100px;
+    }
+    .prompt-block p {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #D4C4B0;
+      line-height: 1.9;
+      white-space: pre-wrap;
+    }
+    .prompt-block .hi { color: var(--accent-light); }
+    .prompt-block .hi2 { color: #8BC4A4; }
+    .prompt-block .hi3 { color: #A4A8C4; }
+    .prompt-block .hi4 { color: #C4A4A4; }
+
+    /* Deliverable table */
+    .del-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .del-table th {
+      text-align: left;
+      padding: 9px 14px;
+      background: var(--surface);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .del-table th:first-child { border-radius: var(--r) 0 0 var(--r); }
+    .del-table th:last-child { border-radius: 0 var(--r) var(--r) 0; }
+    .del-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--sub);
+      vertical-align: top;
+    }
+    .del-table tr:last-child td { border-bottom: none; }
+    .del-table td:first-child { font-weight: 600; color: var(--text); }
+    .del-table td:nth-child(2) { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .priority {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+    .priority.must { background: #EEF4EF; color: var(--green); }
+    .priority.should { background: var(--accent-pale); color: var(--accent); }
+    .priority.nice { background: var(--surface); color: var(--muted); }
+
+    /* Screen list */
+    .screen-list { display: flex; flex-direction: column; gap: 10px; }
+    .screen-item {
+      display: flex;
+      gap: 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 18px;
+      align-items: flex-start;
+    }
+    .screen-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .screen-content h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .screen-content p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .screen-content .notes {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .note-chip {
+      background: var(--accent-pale);
+      color: var(--accent);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+
+    /* Component grid */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .comp-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+    }
+    .comp-card h4 { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .comp-card ul { list-style: none; }
+    .comp-card ul li {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 2px 0;
+      display: flex;
+      gap: 5px;
+    }
+    .comp-card ul li::before { content: '·'; color: var(--accent-light); }
+
+    /* Token grid */
+    .token-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .token-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+    }
+    .token-card h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .token-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .token-swatch {
+      width: 20px; height: 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+    .token-name { font-size: 12px; font-weight: 600; flex: 1; }
+    .token-hex { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+
+    /* Order steps */
+    .order-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .order-steps::before {
+      content: '';
+      position: absolute;
+      left: 16px; top: 32px; bottom: 32px;
+      width: 2px;
+      background: var(--border);
+    }
+    .order-step {
+      display: flex;
+      gap: 16px;
+      padding: 12px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .order-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .order-content { padding-top: 6px; }
+    .order-content strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+    .order-content span { font-size: 12px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: rgba(247,243,238,0.4);
+      text-align: center;
+      padding: 24px;
+      font-size: 11px;
+    }
+    footer strong { color: rgba(247,243,238,0.7); }
+
+    @media (max-width: 700px) {
+      .hd, .body { padding-left: 20px; padding-right: 20px; }
+      .comp-grid, .token-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="badge">Claude Design · Session Brief</div>
+  <h1>RoomIQ — <strong>Design Kickoff</strong></h1>
+  <p>這份文件告訴 Claude Design 這個 session 要完成到什麼地步。請連同 RoomIQ_Spec.html 一起丟進去，不需要額外解釋背景。</p>
+</header>
+
+<main class="body">
+
+  <!-- CONTEXT -->
+  <section class="sec">
+    <div class="sec-title">01 · 你拿到的背景資料</div>
+
+    <div class="callout ok">
+      <h4>✅ 你有什麼</h4>
+      <p>RoomIQ_Spec.html 是完整的產品規格文件，包含：核心用戶、殺手功能、UX 流程（7 步）、報告結構（5 區塊）、色彩系統（6 色）、字型系統、商業模式、Tech Stack。你不需要問任何澄清問題，所有設計決策已在 Spec 中確定。</p>
+    </div>
+
+    <div class="callout warn" style="margin-top:10px;">
+      <h4>🚫 你不需要做的事</h4>
+      <p>不需要重新決定色彩方向、不需要質疑 UX 流程、不需要建議替代 Tech Stack。Spec 就是 Source of Truth，直接執行。</p>
+    </div>
+  </section>
+
+  <!-- PROMPT -->
+  <section class="sec">
+    <div class="sec-title">02 · 丟給 Claude Design 的啟動指令</div>
+
+    <div class="callout info" style="margin-bottom:14px;">
+      <h4>ℹ️ 使用方式</h4>
+      <p>把下面這段 prompt 完整複製，貼到 Claude Design session 的第一條訊息，然後緊接著貼上 RoomIQ_Spec.html 的全部內容。</p>
+    </div>
+
+    <div class="prompt-block">
+      <div class="label">啟動 Prompt — 複製全段</div>
+      <p><span class="hi">你是 RoomIQ 的首席設計師。</span>我附上了完整的產品規格文件（RoomIQ_Spec.html），請完整閱讀後，<span class="hi2">在這個 session 中一次完成以下所有交付物</span>，並直接寫入 Figma。
+
+<span class="hi3">【設計系統優先，畫面其次】</span>
+先建立設計系統地基，再畫畫面。禁止在畫面中使用任何 hardcode 色彩或字型大小，全部使用 Figma Variables 引用設計系統 token。
+
+<span class="hi3">【交付順序】</span>
+Step 1 → Figma Variables（色彩 + 圓角 + 間距 token）
+Step 2 → 文字樣式系統（6 個層級）
+Step 3 → 元件庫（8 個核心元件）
+Step 4 → 7 張關鍵畫面（Desktop 1440px 為主）
+Step 5 → 報告頁行動版（Mobile 390px，獨立 Frame）
+
+<span class="hi4">【完成標準】</span>
+每個元件要有所有 State（Default / Hover / Active / Disabled）。
+每張畫面要有真實內容填充（不用 Lorem ipsum，用台灣裝修情境的真實文案）。
+報告頁是最重要的畫面，質感必須達到「用戶會想截圖分享」的水準。
+
+規格文件全文如下：
+[在此貼上 RoomIQ_Spec.html 的全部內容]</p>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section class="sec">
+    <div class="sec-title">03 · 完整交付清單</div>
+
+    <table class="del-table" style="background:#fff;border:1px solid var(--border);border-radius:var(--r);">
+      <thead>
+        <tr>
+          <th>交付物</th>
+          <th>Figma 層級</th>
+          <th>說明</th>
+          <th>優先級</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>色彩 Variables</td>
+          <td>Variables / Colors</td>
+          <td>6 個品牌色 + 語意色（success, warning, error）</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>間距 Variables</td>
+          <td>Variables / Spacing</td>
+          <td>4px 倍數系統：4, 8, 12, 16, 24, 32, 48, 64</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>圓角 Variables</td>
+          <td>Variables / Radius</td>
+          <td>r-sm(4), r-md(8), r-lg(14), r-full(100)</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>文字樣式</td>
+          <td>Text Styles</td>
+          <td>Display / H1 / H2 / Body / Caption / Label 6 層級</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Button 元件</td>
+          <td>Components / Button</td>
+          <td>Primary / Secondary / Ghost × 4 States</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Card 元件</td>
+          <td>Components / Card</td>
+          <td>Default / Highlighted / Report 三種變體</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Input 元件</td>
+          <td>Components / Input</td>
+          <td>Text / Select / Slider × 3 States</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Upload Zone 元件</td>
+          <td>Components / Upload</td>
+          <td>Idle / Drag-over / Uploading / Success 4 States</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Progress Step 元件</td>
+          <td>Components / Progress</td>
+          <td>Inactive / Active / Done 3 States，用於問答流程</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Tag / Badge 元件</td>
+          <td>Components / Tag</td>
+          <td>Phase / Status / Confidence 三種語意</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Tooltip 元件</td>
+          <td>Components / Tooltip</td>
+          <td>Walkthrough 引導式說明用，帶步驟指示器</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Landing Page</td>
+          <td>Screens / 01-Landing</td>
+          <td>1440px，含範例報告 Hero + CTA</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Walkthrough Overlay</td>
+          <td>Screens / 02-Walkthrough</td>
+          <td>1440px，引導式操作說明疊加層</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>互動式問答</td>
+          <td>Screens / 03-Questionnaire</td>
+          <td>1440px，至少 4 步驟畫面</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>平面圖上傳</td>
+          <td>Screens / 04-Upload</td>
+          <td>1440px，含 AI 辨識確認 UI</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>估算中 Loading</td>
+          <td>Screens / 05-Loading</td>
+          <td>1440px，有質感的進度動畫說明</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>估算報告（Desktop）</td>
+          <td>Screens / 06-Report-Desktop</td>
+          <td>1440px，五區塊完整報告，這是最重要的畫面</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>登入提示</td>
+          <td>Screens / 07-Login-Prompt</td>
+          <td>1440px，非強制登入 Modal overlay</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>估算報告（Mobile）</td>
+          <td>Screens / 08-Report-Mobile</td>
+          <td>390px，行動版報告分享頁，針對截圖優化</td>
+          <td><span class="priority must">Must</span></td>
+        </tr>
+        <tr>
+          <td>Dark Mode 色彩層</td>
+          <td>Variables / Colors / Dark</td>
+          <td>Figma Variables 暗色模式覆蓋層</td>
+          <td><span class="priority nice">Nice</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="sec">
+    <div class="sec-title">04 · 七張關鍵畫面規格</div>
+
+    <div class="screen-list">
+      <div class="screen-item">
+        <div class="screen-num">1</div>
+        <div class="screen-content">
+          <h4>Landing Page — 範例報告勾引</h4>
+          <p>Hero 區展示一份真實感的範例報告預覽（不是截圖，是設計好的元件組合）。標題：「你的裝修費用，不再是黑箱」。副標說明三個痛點。一個大 CTA 按鈕「開始估算我的房子」。下方附社群信任指標。</p>
+          <div class="notes">
+            <span class="note-chip">1440px</span>
+            <span class="note-chip">溫暖米白背景</span>
+            <span class="note-chip">Georgia 大標</span>
+            <span class="note-chip">含範例報告 Hero 卡片</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-item">
+        <div class="screen-num">2</div>
+        <div class="screen-content">
+          <h4>Walkthrough Overlay — 引導式操作說明</h4>
+          <p>疊加在 Landing Page 上的半透明遮罩，帶有 Tooltip 元件說明流程的四個步驟：上傳平面圖 → 確認坪數 → 選風格 → 看報告。右上角「跳過」按鈕，底部步驟指示器。</p>
+          <div class="notes">
+            <span class="note-chip">1440px</span>
+            <span class="note-chip">backdrop-blur 遮罩</span>
+            <span class="note-chip">Tooltip 元件</span>
+            <span class="note-chip">可跳過</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-item">
+        <div class="screen-num">3</div>
+        <div class="screen-content">
+          <h4>互動式問答 — 4 步驟</h4>
+          <p>每步驟一個畫面。Step 1：這個房子幾坪？（Slider + 數字輸入）Step 2：想裝修哪些區域？（多選 Checkbox 卡片）Step 3：偏好什麼風格？（圖片選擇卡）Step 4：預算上限是多少？（Slider + 快速選項）。頂部有 Progress Step 元件。</p>
+          <div class="notes">
+            <span class="note-chip">1440px × 4 Frame</span>
+            <span class="note-chip">Typeform 感</span>
+            <span class="note-chip">Progress Step 元件</span>
+            <span class="note-chip">大字單問題</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-item">
+        <div class="screen-num">4</div>
+        <div class="screen-content">
+          <h4>平面圖上傳 + AI 辨識確認</h4>
+          <p>左側：Upload Zone 元件（拖放區，附支援格式說明）。右側：AI 辨識結果顯示（房間分區標示在平面圖上）+ 坪數確認表單。用戶可以手動調整 AI 辨識的各區坪數。底部「確認，開始估算」CTA。</p>
+          <div class="notes">
+            <span class="note-chip">1440px</span>
+            <span class="note-chip">左右分割佈局</span>
+            <span class="note-chip">Upload Zone 元件</span>
+            <span class="note-chip">AI 辨識結果疊加</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-item">
+        <div class="screen-num">5</div>
+        <div class="screen-content">
+          <h4>估算中 Loading</h4>
+          <p>中央大面積的進度動畫（不是 spinner，是有語意的進度說明，例如「正在分析你的格局⋯」「比對台灣裝修行情中⋯」「生成你的專屬報告⋯」）。背景使用輕微的暖色漸層動態效果，降低等待焦慮感。</p>
+          <div class="notes">
+            <span class="note-chip">1440px</span>
+            <span class="note-chip">有語意的進度文字</span>
+            <span class="note-chip">暖色動態背景</span>
+            <span class="note-chip">非 spinner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-item">
+        <div class="screen-num">6</div>
+        <div class="screen-content">
+          <h4>估算報告 Desktop — 最重要的畫面</h4>
+          <p>五區塊完整報告：A 費用明細表（各區域 × 各項目，附信心區間標示）、B 總預算視覺化（圓餅圖或橫條圖）、C 預算健康度評估（帶情緒感的文字 + 指示計）、D 風格參考圖（2–3 張，Unsplash 風格）、E 下一步行動建議。頂部有用戶資訊摘要（坪數、風格、預算）。右側固定浮動的「儲存報告」CTA。</p>
+          <div class="notes">
+            <span class="note-chip">1440px</span>
+            <span class="note-chip">最重要畫面</span>
+            <span class="note-chip">木紋質感邊框</span>
+            <span class="note-chip">五區塊完整</span>
+            <span class="note-chip">信心區間標示</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-item">
+        <div class="screen-num">7</div>
+        <div class="screen-content">
+          <h4>登入提示 Modal — 非強制</h4>
+          <p>看完報告後從底部滑入的 Modal（非全屏遮罩）。說明：「登入以永久儲存這份報告」。Google 登入 + Line 登入兩個選項。右上角 X 可關閉，關閉後報告仍可瀏覽。視覺上輕量，不阻斷用戶體驗。</p>
+          <div class="notes">
+            <span class="note-chip">1440px</span>
+            <span class="note-chip">底部 Slide-in</span>
+            <span class="note-chip">非強制</span>
+            <span class="note-chip">Google + Line 登入</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-item">
+        <div class="screen-num">8</div>
+        <div class="screen-content">
+          <h4>報告頁 Mobile — 截圖分享優化</h4>
+          <p>390px 寬，針對「把報告截圖傳給家人」這個行為優化。報告資訊精簡為最重要的三個部分：總預算區間（大字，第一眼）、費用分佈圓餅圖、健康度評估。底部有 RoomIQ 浮水印和 URL，截圖後自然帶品牌曝光。</p>
+          <div class="notes">
+            <span class="note-chip">390px Mobile</span>
+            <span class="note-chip">截圖優化</span>
+            <span class="note-chip">精簡三區塊</span>
+            <span class="note-chip">品牌浮水印</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="sec">
+    <div class="sec-title">05 · 核心元件規格</div>
+
+    <div class="comp-grid">
+      <div class="comp-card">
+        <h4>Button</h4>
+        <ul>
+          <li>Primary（深木色實心）</li>
+          <li>Secondary（邊框）</li>
+          <li>Ghost（文字按鈕）</li>
+          <li>States：4 種全覆蓋</li>
+          <li>Size：SM / MD / LG</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <h4>Card</h4>
+        <ul>
+          <li>Default（白底 + 邊框）</li>
+          <li>Highlighted（accent 左邊框）</li>
+          <li>Report（木紋質感邊框）</li>
+          <li>Hover 狀態提升陰影</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <h4>Upload Zone</h4>
+        <ul>
+          <li>Idle（虛線邊框，圖示）</li>
+          <li>Drag-over（色彩填充）</li>
+          <li>Uploading（進度條）</li>
+          <li>Success（圖片預覽）</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <h4>Progress Step</h4>
+        <ul>
+          <li>Inactive（灰色圓點）</li>
+          <li>Active（accent 圓點 + 脈動）</li>
+          <li>Done（綠色打勾）</li>
+          <li>水平 + 垂直兩種排列</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <h4>Confidence Tag</h4>
+        <ul>
+          <li>High（綠色）</li>
+          <li>Medium（橘色）</li>
+          <li>Low（紅色）</li>
+          <li>費用數字旁行內顯示</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <h4>Tooltip Walkthrough</h4>
+        <ul>
+          <li>帶箭頭指向目標元素</li>
+          <li>步驟指示器（1/4）</li>
+          <li>上 / 下 / 左 / 右 四個方向</li>
+          <li>跳過 + 下一步按鈕</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section class="sec">
+    <div class="sec-title">06 · 設計 Token 規格（直接建入 Figma Variables）</div>
+
+    <div class="token-grid">
+      <div class="token-card">
+        <h4>Color Tokens</h4>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#F7F3EE;"></div>
+          <span class="token-name">color/bg/primary</span>
+          <span class="token-hex">#F7F3EE</span>
+        </div>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#EDE8E0;"></div>
+          <span class="token-name">color/bg/surface</span>
+          <span class="token-hex">#EDE8E0</span>
+        </div>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#8B6F5C;"></div>
+          <span class="token-name">color/accent/default</span>
+          <span class="token-hex">#8B6F5C</span>
+        </div>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#C4A98A;"></div>
+          <span class="token-name">color/accent/light</span>
+          <span class="token-hex">#C4A98A</span>
+        </div>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#2C2620;"></div>
+          <span class="token-name">color/text/primary</span>
+          <span class="token-hex">#2C2620</span>
+        </div>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#6B5F55;"></div>
+          <span class="token-name">color/text/secondary</span>
+          <span class="token-hex">#6B5F55</span>
+        </div>
+      </div>
+
+      <div class="token-card">
+        <h4>Typography Scale</h4>
+        <div class="token-row">
+          <span class="token-name">text/display</span>
+          <span class="token-hex">Georgia · 52px · 400</span>
+        </div>
+        <div class="token-row">
+          <span class="token-name">text/h1</span>
+          <span class="token-hex">Georgia · 36px · 400</span>
+        </div>
+        <div class="token-row">
+          <span class="token-name">text/h2</span>
+          <span class="token-hex">Noto Sans TC · 26px · 700</span>
+        </div>
+        <div class="token-row">
+          <span class="token-name">text/body</span>
+          <span class="token-hex">Noto Sans TC · 15px · 400</span>
+        </div>
+        <div class="token-row">
+          <span class="token-name">text/caption</span>
+          <span class="token-hex">Noto Sans TC · 12px · 400</span>
+        </div>
+        <div class="token-row">
+          <span class="token-name">text/label</span>
+          <span class="token-hex">Noto Sans TC · 11px · 700 · 0.08em</span>
+        </div>
+      </div>
+
+      <div class="token-card">
+        <h4>Spacing Scale（4px 系統）</h4>
+        <div class="token-row"><span class="token-name">spacing/1</span><span class="token-hex">4px</span></div>
+        <div class="token-row"><span class="token-name">spacing/2</span><span class="token-hex">8px</span></div>
+        <div class="token-row"><span class="token-name">spacing/3</span><span class="token-hex">12px</span></div>
+        <div class="token-row"><span class="token-name">spacing/4</span><span class="token-hex">16px</span></div>
+        <div class="token-row"><span class="token-name">spacing/6</span><span class="token-hex">24px</span></div>
+        <div class="token-row"><span class="token-name">spacing/8</span><span class="token-hex">32px</span></div>
+        <div class="token-row"><span class="token-name">spacing/12</span><span class="token-hex">48px</span></div>
+        <div class="token-row"><span class="token-name">spacing/16</span><span class="token-hex">64px</span></div>
+      </div>
+
+      <div class="token-card">
+        <h4>Border Radius</h4>
+        <div class="token-row"><span class="token-name">radius/sm</span><span class="token-hex">4px</span></div>
+        <div class="token-row"><span class="token-name">radius/md</span><span class="token-hex">8px</span></div>
+        <div class="token-row"><span class="token-name">radius/lg</span><span class="token-hex">14px</span></div>
+        <div class="token-row"><span class="token-name">radius/full</span><span class="token-hex">100px</span></div>
+        <h4 style="margin-top:12px;">Semantic Colors</h4>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#5C8B6B;"></div>
+          <span class="token-name">color/success</span>
+          <span class="token-hex">#5C8B6B</span>
+        </div>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#8B7A5C;"></div>
+          <span class="token-name">color/warning</span>
+          <span class="token-hex">#8B7A5C</span>
+        </div>
+        <div class="token-row">
+          <div class="token-swatch" style="background:#8B5C5C;"></div>
+          <span class="token-name">color/error</span>
+          <span class="token-hex">#8B5C5C</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="sec">
+    <div class="sec-title">07 · Claude Design 在 session 內的執行順序</div>
+
+    <div class="order-steps">
+      <div class="order-step">
+        <div class="order-dot">1</div>
+        <div class="order-content">
+          <strong>讀完 Spec → 確認 Figma 連線</strong>
+          <span>不需要問任何澄清問題，Spec 已有完整決策。確認 Figma MCP 連線正常，建立新的 RoomIQ Design System 檔案。</span>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="order-dot">2</div>
+        <div class="order-content">
+          <strong>建立 Figma Variables（色彩 + 間距 + 圓角）</strong>
+          <span>所有 token 依 06 節規格建入，建立 Light Mode collection，預留 Dark Mode collection 空殼。</span>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="order-dot">3</div>
+        <div class="order-content">
+          <strong>建立 Text Styles 文字系統</strong>
+          <span>6 個層級全部建立，字型綁定 Variables，行高和字距依規格設定。</span>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="order-dot">4</div>
+        <div class="order-content">
+          <strong>建立核心元件庫（8 個元件，所有 State）</strong>
+          <span>Button → Card → Input → Upload Zone → Progress Step → Tag → Tooltip → Modal。每個元件所有 State 完整，全部使用 Variables 引用色彩和間距。</span>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="order-dot">5</div>
+        <div class="order-content">
+          <strong>畫 7 張 Desktop 畫面（1440px）</strong>
+          <span>依 04 節規格順序：Landing → Walkthrough → 問答 × 4 步 → 上傳 → Loading → 報告 → 登入提示。全部使用元件庫元件，全部填入真實台灣裝修情境文案。</span>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="order-dot">6</div>
+        <div class="order-content">
+          <strong>畫報告頁 Mobile（390px）</strong>
+          <span>精簡版三區塊報告，針對截圖分享優化，底部帶 RoomIQ 品牌浮水印。</span>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="order-dot" style="background:var(--green);">✓</div>
+        <div class="order-content">
+          <strong>完成確認</strong>
+          <span>列出完成的所有交付物清單，並標注「報告頁（Desktop）」是否達到「用戶會想截圖分享」的質感標準。如未達標，優先補強報告頁。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDOFF -->
+  <section class="sec">
+    <div class="sec-title">08 · 設計完成後交給 Claude Code 的方式</div>
+
+    <div class="callout primary">
+      <p>設計完成後，<span class="hi">不需要額外撰寫交接文件</span>。Claude Code session 直接讀取 Figma 連結，搭配 RoomIQ_Spec.html 和本 Brief，即可開始實作。
+
+關鍵交接點：
+• <span class="hi2">Figma Variables → Tailwind CSS custom tokens</span>（色彩、間距、圓角一對一對應）
+• <span class="hi3">元件 State → React component props</span>（Disabled、Loading、Error 等 State 要有對應 prop）
+• <span class="hi">報告頁的木紋質感邊框</span> → CSS border-image 或 linear-gradient 實作，需在 Figma 上標注 CSS 參數</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>RoomIQ — Claude Design Session Brief</strong> · 搭配 RoomIQ_Spec.html 一起使用 · 文件格式 HTML
+</footer>
+
+</body>
+</html>

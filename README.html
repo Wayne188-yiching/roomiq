@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomIQ — Coding Agents: Read This First</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300..600;9..144,1,400&family=Noto+Sans+TC:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg-primary: #F7F3EE;
+      --color-bg-surface: #EDE8E0;
+      --color-bg-elevated: #FFFFFF;
+      --color-bg-inverse: #1F1A15;
+      --color-border-subtle: #E4DBCC;
+      --color-border-default: #D9D0C4;
+      --color-text-primary: #2C2620;
+      --color-text-secondary: #6B5F55;
+      --color-text-tertiary: #A89E90;
+      --color-text-inverse: #F7F3EE;
+      --color-accent-default: #8B6F5C;
+      --color-accent-hover: #745A48;
+      --color-accent-light: #C4A98A;
+      --color-accent-pale: #F0E8DC;
+      --color-warning: #B88A3E;
+      --color-warning-bg: #F6EEDD;
+      --color-success: #5C8B6B;
+      --color-success-bg: #EEF4EF;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-full: 100px;
+      --shadow-sm: 0 2px 6px rgba(44,38,32,0.06), 0 1px 2px rgba(44,38,32,0.04);
+      --shadow-md: 0 6px 16px rgba(44,38,32,0.08), 0 2px 4px rgba(44,38,32,0.04);
+      --font-serif: 'Fraunces', 'Noto Serif TC', Georgia, serif;
+      --font-sans: 'Noto Sans TC', -apple-system, 'Helvetica Neue', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Wood-grain top ribbon (signature element) */
+    .wood-ribbon {
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        #C4A98A 0%,
+        #8B6F5C 25%,
+        #5C4738 50%,
+        #8B6F5C 75%,
+        #C4A98A 100%
+      );
+    }
+
+    /* Header */
+    header.hero {
+      background: var(--color-bg-inverse);
+      color: var(--color-text-inverse);
+      padding: 72px 80px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: rgba(196,169,138,0.12);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--color-accent-light);
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 24px;
+    }
+    header.hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 56px;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    header.hero h1 em {
+      font-style: italic;
+      color: var(--color-accent-light);
+    }
+    header.hero p.tagline {
+      font-size: 17px;
+      color: rgba(247,243,238,0.7);
+      max-width: 640px;
+      line-height: 1.65;
+    }
+
+    /* Body layout */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 64px 80px 96px;
+    }
+
+    section { margin-bottom: 56px; }
+
+    h2.section-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 30px;
+      letter-spacing: -0.01em;
+      color: var(--color-text-primary);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    h3.subsection {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--color-text-primary);
+      margin: 32px 0 12px;
+    }
+
+    p {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    p strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--color-accent-pale);
+      color: var(--color-accent-hover);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin: 20px 0;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .callout .icon {
+      font-size: 22px;
+      line-height: 1;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .callout.important {
+      background: var(--color-warning-bg);
+      border: 1px solid #E8CFA0;
+      border-left: 4px solid var(--color-warning);
+    }
+    .callout.important h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-warning);
+      margin-bottom: 6px;
+    }
+    .callout.important p {
+      font-size: 15px;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+    .callout.note {
+      background: var(--color-accent-pale);
+      border: 1px solid var(--color-border-default);
+      border-left: 4px solid var(--color-accent-default);
+    }
+    .callout.note h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent-default);
+      margin-bottom: 6px;
+    }
+    .callout.note p {
+      font-size: 15px;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+    .callout.tip {
+      background: var(--color-success-bg);
+      border: 1px solid #BDD4C0;
+      border-left: 4px solid var(--color-success);
+    }
+    .callout.tip h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-success);
+      margin-bottom: 6px;
+    }
+    .callout.tip p {
+      font-size: 15px;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    /* Bundle contents list */
+    .bundle-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .bundle-list li {
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .bundle-list li code {
+      background: transparent;
+      color: var(--color-accent-default);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .bundle-list li .desc {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--color-bg-inverse);
+      color: rgba(247,243,238,0.5);
+      text-align: center;
+      padding: 28px 80px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    footer strong { color: rgba(247,243,238,0.85); }
+
+    @media (max-width: 768px) {
+      header.hero { padding: 48px 24px 40px; }
+      header.hero h1 { font-size: 40px; }
+      main { padding: 40px 24px 64px; }
+      h2.section-title { font-size: 24px; }
+      footer { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wood-ribbon"></div>
+
+<header class="hero">
+  <div class="badge">Handoff Bundle · Read Me First</div>
+  <h1>Coding Agents: <em>Read This First</em></h1>
+  <p class="tagline">
+    這是從 Claude Design（claude.ai/design）匯出的 handoff bundle。使用者已在 AI 設計工具中用 HTML/CSS/JS 完成 mockup，接下來由 coding agent 把它實作成真正的產品。
+  </p>
+</header>
+
+<main>
+
+  <!-- What you should do -->
+  <section>
+    <h2 class="section-title">What you should do</h2>
+
+    <div class="callout important">
+      <div class="icon">⚠️</div>
+      <div>
+        <h4>Important</h4>
+        <p>
+          <strong>找到 <code>roomiq/project/</code> 下的主要設計檔，從頭讀到尾。</strong>
+          然後 <strong>順著它的 imports</strong> 打開它引用的每個檔案（共用元件、CSS、scripts），確保在動手實作之前已經理解各部分如何拼接在一起。
+        </p>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <div class="icon">💬</div>
+      <div>
+        <h4>Ask before building</h4>
+        <p>
+          <strong>如果有任何模糊之處，先請使用者確認再開始實作。</strong>
+          事前澄清 scope 遠比建錯東西便宜。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About design files -->
+  <section>
+    <h2 class="section-title">About the design files</h2>
+
+    <p>
+      設計媒介是 <strong>HTML / CSS / JS</strong>——這些是 prototypes，不是 production code。
+      你的任務是 <strong>像素等級精準地重製</strong>，並使用最適合目標 codebase 的技術（React、Vue、native，任何合適的都行）。
+      對齊視覺輸出即可；不要複製 prototype 的內部結構，除非它剛好合適。
+    </p>
+
+    <div class="callout tip">
+      <div class="icon">👀</div>
+      <div>
+        <h4>Don't render or screenshot</h4>
+        <p>
+          <strong>除非使用者要求，否則不要把這些檔案丟到瀏覽器裡渲染或截圖。</strong>
+          你需要的所有東西——尺寸、色彩、佈局規則——都寫在原始碼裡。
+          直接讀 HTML 和 CSS；截圖給不了你原始碼裡沒有的資訊。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundle contents -->
+  <section>
+    <h2 class="section-title">Bundle contents</h2>
+
+    <ul class="bundle-list">
+      <li>
+        <code>roomiq/README.md</code>
+        <span class="desc">— 本檔案（本 HTML 為其視覺化版本）</span>
+      </li>
+      <li>
+        <code>roomiq/project/</code>
+        <span class="desc">— <strong>RoomIQ 設計系統</strong>專案檔案（HTML prototypes、assets、components）</span>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<div class="wood-ribbon"></div>
+
+<footer>
+  <strong>RoomIQ</strong> · Coding Agent Handoff · v1.0
+</footer>
+
+</body>
+</html>

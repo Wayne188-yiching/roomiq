@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Noto+Sans+TC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Surface */
+      --color-bg-primary: #F7F3EE;
+      --color-bg-surface: #EDE8E0;
+      --color-bg-elevated: #FFFFFF;
+      --color-bg-inverse: #1F1A15;
+
+      /* Border */
+      --color-border-subtle: #E4DBCC;
+      --color-border-default: #D9D0C4;
+      --color-border-strong: #A89E90;
+
+      /* Text */
+      --color-text-primary: #2C2620;
+      --color-text-secondary: #6B5F55;
+      --color-text-tertiary: #A89E90;
+      --color-text-inverse: #F7F3EE;
+
+      /* Accent — warm walnut */
+      --color-accent-default: #8B6F5C;
+      --color-accent-hover: #745A48;
+      --color-accent-active: #5C4738;
+      --color-accent-light: #C4A98A;
+      --color-accent-pale: #F0E8DC;
+
+      /* Semantic */
+      --color-success: #5C8B6B;
+      --color-success-bg: #EEF4EF;
+      --color-warning: #B88A3E;
+      --color-warning-bg: #F6EEDD;
+      --color-error: #8B5C5C;
+      --color-error-bg: #F4EEEE;
+      --color-info: #5C6B8B;
+      --color-info-bg: #ECEEF4;
+
+      /* Confidence */
+      --color-confidence-high: #5C8B6B;
+      --color-confidence-med: #B88A3E;
+      --color-confidence-low: #8B5C5C;
+
+      /* Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --radius-full: 100px;
+
+      /* Spacing */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+
+      /* Elevation */
+      --shadow-xs: 0 1px 2px rgba(44, 38, 32, 0.04);
+      --shadow-sm: 0 2px 6px rgba(44, 38, 32, 0.06), 0 1px 2px rgba(44, 38, 32, 0.04);
+      --shadow-md: 0 6px 16px rgba(44, 38, 32, 0.08), 0 2px 4px rgba(44, 38, 32, 0.04);
+      --shadow-lg: 0 16px 40px rgba(44, 38, 32, 0.12), 0 4px 12px rgba(44, 38, 32, 0.06);
+      --shadow-focus: 0 0 0 3px rgba(139, 111, 92, 0.24);
+
+      /* Type families */
+      --font-serif: 'Fraunces', 'Noto Serif TC', Georgia, serif;
+      --font-sans: 'Noto Sans TC', -apple-system, 'Helvetica Neue', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+      /* Type scale */
+      --text-display: 64px;
+      --text-h1: 44px;
+      --text-h2: 30px;
+      --text-h3: 22px;
+      --text-body: 15px;
+      --text-caption: 12px;
+      --text-label: 11px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 140ms;
+      --dur-med: 240ms;
+    }
+    body { margin: 0; background: var(--color-bg-primary); }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<div style="font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-bg-primary); padding: 64px 72px; min-height: 100vh;">
+
+  <!-- HEADER -->
+  <header style="max-width: 1296px; margin: 0 auto 64px; padding-bottom: 40px; border-bottom: 1px solid var(--color-border-default);">
+    <div style="display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-default); margin-bottom: 20px;">RoomIQ · Design System v1.0</div>
+    <h1 style="font-family: var(--font-serif); font-weight: 400; font-size: 64px; letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 16px; color: var(--color-text-primary);">
+      裝修估算的 <em style="font-style: italic; color: var(--color-accent-default);">視覺語言</em>
+    </h1>
+    <p style="font-family: var(--font-sans); font-size: 17px; line-height: 1.65; color: var(--color-text-secondary); max-width: 640px; margin: 0;">
+      木質溫暖、資訊透明、決策輕盈。這是 RoomIQ 使用的完整設計基礎——所有 token、字型、元件皆以此為單一真實來源。
+    </p>
+  </header>
+
+  <div style="max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px;">
+
+    <!-- ============ SECTION 1: COLOR TOKENS ============ -->
+    <section>
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px;">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent-default); letter-spacing: 0.1em;">01</div>
+        <h2 style="font-family: var(--font-serif); font-weight: 400; font-size: 30px; letter-spacing: -0.01em; margin: 0;">Color Tokens</h2>
+        <div style="flex: 1; height: 1px; background: var(--color-border-subtle);"></div>
+      </div>
+
+      <!-- Surface + Text -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
+        <div style="background: var(--color-bg-primary); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 24px; height: 140px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">bg/primary</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Warm Off-white</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px;">#F7F3EE</div>
+          </div>
+        </div>
+        <div style="background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 24px; height: 140px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">bg/surface</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Linen</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px;">#EDE8E0</div>
+          </div>
+        </div>
+        <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 24px; height: 140px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">bg/elevated</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Paper</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px;">#FFFFFF</div>
+          </div>
+        </div>
+        <div style="background: var(--color-bg-inverse); border: 1px solid var(--color-bg-inverse); border-radius: var(--radius-lg); padding: 24px; height: 140px; display: flex; flex-direction: column; justify-content: space-between; color: var(--color-text-inverse);">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: rgba(247,243,238,0.5);">bg/inverse</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Espresso</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: rgba(247,243,238,0.5); margin-top: 2px;">#1F1A15</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accent scale -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em; margin-bottom: 20px;">ACCENT · WARM WALNUT</div>
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;">
+          <div>
+            <div style="height: 80px; background: var(--color-accent-pale); border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle);"></div>
+            <div style="margin-top: 10px; font-size: 12px; font-weight: 600;">Pale</div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#F0E8DC</div>
+          </div>
+          <div>
+            <div style="height: 80px; background: var(--color-accent-light); border-radius: var(--radius-md);"></div>
+            <div style="margin-top: 10px; font-size: 12px; font-weight: 600;">Light</div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#C4A98A</div>
+          </div>
+          <div>
+            <div style="height: 80px; background: var(--color-accent-default); border-radius: var(--radius-md);"></div>
+            <div style="margin-top: 10px; font-size: 12px; font-weight: 600;">Default</div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#8B6F5C</div>
+          </div>
+          <div>
+            <div style="height: 80px; background: var(--color-accent-hover); border-radius: var(--radius-md);"></div>
+            <div style="margin-top: 10px; font-size: 12px; font-weight: 600;">Hover</div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#745A48</div>
+          </div>
+          <div>
+            <div style="height: 80px; background: var(--color-accent-active); border-radius: var(--radius-md);"></div>
+            <div style="margin-top: 10px; font-size: 12px; font-weight: 600;">Active</div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#5C4738</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Semantic + Text -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 24px;">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em; margin-bottom: 16px;">SEMANTIC</div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--color-success);"></div>
+              <div style="flex: 1;"><div style="font-size: 13px; font-weight: 600;">success · 預算充裕</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#5C8B6B</div></div>
+              <div style="background: var(--color-success-bg); color: var(--color-success); font-size: 11px; padding: 4px 10px; border-radius: var(--radius-full); font-weight: 600;">充裕</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--color-warning);"></div>
+              <div style="flex: 1;"><div style="font-size: 13px; font-weight: 600;">warning · 略緊</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#B88A3E</div></div>
+              <div style="background: var(--color-warning-bg); color: var(--color-warning); font-size: 11px; padding: 4px 10px; border-radius: var(--radius-full); font-weight: 600;">略緊</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--color-error);"></div>
+              <div style="flex: 1;"><div style="font-size: 13px; font-weight: 600;">error · 超支風險</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#8B5C5C</div></div>
+              <div style="background: var(--color-error-bg); color: var(--color-error); font-size: 11px; padding: 4px 10px; border-radius: var(--radius-full); font-weight: 600;">超支</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--color-info);"></div>
+              <div style="flex: 1;"><div style="font-size: 13px; font-weight: 600;">info · 提示</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#5C6B8B</div></div>
+              <div style="background: var(--color-info-bg); color: var(--color-info); font-size: 11px; padding: 4px 10px; border-radius: var(--radius-full); font-weight: 600;">提示</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 24px;">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em; margin-bottom: 16px;">TEXT · ON WARM SURFACE</div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="padding: 12px 14px; background: var(--color-bg-primary); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="color: var(--color-text-primary); font-weight: 600; font-size: 15px;">text/primary — 主要文字</span>
+              <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#2C2620</span>
+            </div>
+            <div style="padding: 12px 14px; background: var(--color-bg-primary); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="color: var(--color-text-secondary); font-size: 14px;">text/secondary — 說明文字</span>
+              <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#6B5F55</span>
+            </div>
+            <div style="padding: 12px 14px; background: var(--color-bg-primary); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="color: var(--color-text-tertiary); font-size: 13px;">text/tertiary — 輔助標籤</span>
+              <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">#A89E90</span>
+            </div>
+            <div style="padding: 12px 14px; background: var(--color-bg-inverse); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="color: var(--color-text-inverse); font-size: 14px;">text/inverse — 深底反白</span>
+              <span style="font-family: var(--font-mono); font-size: 10px; color: rgba(247,243,238,0.5);">#F7F3EE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: SPACING / RADIUS ============ -->
+    <section>
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px;">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent-default); letter-spacing: 0.1em;">02</div>
+        <h2 style="font-family: var(--font-serif); font-weight: 400; font-size: 30px; letter-spacing: -0.01em; margin: 0;">Spacing & Radius</h2>
+        <div style="flex: 1; height: 1px; background: var(--color-border-subtle);"></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+        <!-- Spacing ruler -->
+        <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 28px;">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em; margin-bottom: 20px;">SPACING · 4PX BASE</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-1</div><div style="width: 4px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">4px</div></div>
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-2</div><div style="width: 8px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">8px</div></div>
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-3</div><div style="width: 12px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">12px</div></div>
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-4</div><div style="width: 16px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">16px</div></div>
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-6</div><div style="width: 24px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">24px</div></div>
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-8</div><div style="width: 32px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">32px</div></div>
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-12</div><div style="width: 48px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">48px</div></div>
+            <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">space-16</div><div style="width: 64px; height: 20px; background: var(--color-accent-default);"></div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">64px</div></div>
+          </div>
+        </div>
+
+        <!-- Radius -->
+        <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 28px;">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em; margin-bottom: 20px;">RADIUS</div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 44px; height: 44px; background: var(--color-accent-pale); border: 1.5px solid var(--color-accent-default); border-radius: var(--radius-sm);"></div><div><div style="font-size: 13px; font-weight: 600;">radius-sm</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">4px · chips</div></div></div>
+            <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 44px; height: 44px; background: var(--color-accent-pale); border: 1.5px solid var(--color-accent-default); border-radius: var(--radius-md);"></div><div><div style="font-size: 13px; font-weight: 600;">radius-md</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">8px · buttons / inputs</div></div></div>
+            <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 44px; height: 44px; background: var(--color-accent-pale); border: 1.5px solid var(--color-accent-default); border-radius: var(--radius-lg);"></div><div><div style="font-size: 13px; font-weight: 600;">radius-lg</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">14px · cards</div></div></div>
+            <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 44px; height: 44px; background: var(--color-accent-pale); border: 1.5px solid var(--color-accent-default); border-radius: var(--radius-full);"></div><div><div style="font-size: 13px; font-weight: 600;">radius-full</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);">100px · pills / avatars</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: TYPOGRAPHY ============ -->
+    <section>
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px;">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent-default); letter-spacing: 0.1em;">03</div>
+        <h2 style="font-family: var(--font-serif); font-weight: 400; font-size: 30px; letter-spacing: -0.01em; margin: 0;">Typography</h2>
+        <div style="flex: 1; height: 1px; background: var(--color-border-subtle);"></div>
+      </div>
+
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 48px;">
+        <div style="display: flex; flex-direction: column; gap: 36px;">
+          <div style="display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: baseline; padding-bottom: 32px; border-bottom: 1px solid var(--color-border-subtle);">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent-default); letter-spacing: 0.1em;">text/display</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.6;">Fraunces · 64px<br>weight 400 · -0.02em<br>line-height 1.05</div>
+            </div>
+            <div style="font-family: var(--font-serif); font-weight: 400; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; color: var(--color-text-primary);">你的裝修，值多少</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: baseline; padding-bottom: 32px; border-bottom: 1px solid var(--color-border-subtle);">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent-default); letter-spacing: 0.1em;">text/h1</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.6;">Fraunces · 44px<br>weight 400 · -0.015em<br>line-height 1.1</div>
+            </div>
+            <div style="font-family: var(--font-serif); font-weight: 400; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: var(--color-text-primary);">你的專屬估算報告</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: baseline; padding-bottom: 32px; border-bottom: 1px solid var(--color-border-subtle);">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent-default); letter-spacing: 0.1em;">text/h2</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.6;">Noto Sans TC · 30px<br>weight 600<br>line-height 1.3</div>
+            </div>
+            <div style="font-family: var(--font-sans); font-weight: 600; font-size: 30px; line-height: 1.3; color: var(--color-text-primary);">預算健康度評估</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: baseline; padding-bottom: 32px; border-bottom: 1px solid var(--color-border-subtle);">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent-default); letter-spacing: 0.1em;">text/h3</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.6;">Noto Sans TC · 22px<br>weight 600<br>line-height 1.4</div>
+            </div>
+            <div style="font-family: var(--font-sans); font-weight: 600; font-size: 22px; line-height: 1.4; color: var(--color-text-primary);">主臥室 · 木作與油漆</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: baseline; padding-bottom: 32px; border-bottom: 1px solid var(--color-border-subtle);">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent-default); letter-spacing: 0.1em;">text/body</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.6;">Noto Sans TC · 15px<br>weight 400<br>line-height 1.7</div>
+            </div>
+            <div style="font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.7; color: var(--color-text-secondary); max-width: 560px;">根據你的 28 坪格局、日式無印風格偏好、以及 120 萬預算上限，我們比對了台北市近 6 個月共 342 筆真實裝修案例，為你生成這份估算。</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: baseline; padding-bottom: 32px; border-bottom: 1px solid var(--color-border-subtle);">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent-default); letter-spacing: 0.1em;">text/caption</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.6;">Noto Sans TC · 12px<br>weight 400<br>line-height 1.5</div>
+            </div>
+            <div style="font-family: var(--font-sans); font-weight: 400; font-size: 12px; line-height: 1.5; color: var(--color-text-tertiary);">估算範圍 ± 15%，實際報價依現場丈量為準</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: baseline;">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent-default); letter-spacing: 0.1em;">text/label</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.6;">Noto Sans TC · 11px<br>weight 700 · 0.1em<br>UPPERCASE</div>
+            </div>
+            <div style="font-family: var(--font-sans); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-default);">HIGH CONFIDENCE · 高</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: COMPONENTS ============ -->
+    <section>
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px;">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent-default); letter-spacing: 0.1em;">04</div>
+        <h2 style="font-family: var(--font-serif); font-weight: 400; font-size: 30px; letter-spacing: -0.01em; margin: 0;">Components</h2>
+        <div style="flex: 1; height: 1px; background: var(--color-border-subtle);"></div>
+      </div>
+
+      <!-- BUTTON -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Button</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Primary / Secondary / Ghost × Default · Hover · Active · Disabled</div>
+        </div>
+
+        <!-- header row -->
+        <div style="display: grid; grid-template-columns: 120px repeat(4, 1fr); gap: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border-subtle); margin-bottom: 20px;">
+          <div></div>
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">Default</div>
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">Hover</div>
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">Active</div>
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">Disabled</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 120px repeat(4, 1fr); gap: 20px; align-items: center; margin-bottom: 20px;">
+          <div style="font-size: 13px; font-weight: 600;">Primary</div>
+          <div><button style="font-family: var(--font-sans); background: var(--color-accent-default); color: #fff; border: none; padding: 14px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer;">開始估算</button></div>
+          <div><button style="font-family: var(--font-sans); background: var(--color-accent-hover); color: #fff; border: none; padding: 14px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-md);">開始估算</button></div>
+          <div><button style="font-family: var(--font-sans); background: var(--color-accent-active); color: #fff; border: none; padding: 14px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer; transform: translateY(1px);">開始估算</button></div>
+          <div><button disabled style="font-family: var(--font-sans); background: var(--color-border-default); color: var(--color-text-tertiary); border: none; padding: 14px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: not-allowed;">開始估算</button></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 120px repeat(4, 1fr); gap: 20px; align-items: center; margin-bottom: 20px;">
+          <div style="font-size: 13px; font-weight: 600;">Secondary</div>
+          <div><button style="font-family: var(--font-sans); background: transparent; color: var(--color-accent-default); border: 1.5px solid var(--color-accent-default); padding: 12.5px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer;">看範例報告</button></div>
+          <div><button style="font-family: var(--font-sans); background: var(--color-accent-pale); color: var(--color-accent-hover); border: 1.5px solid var(--color-accent-hover); padding: 12.5px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer;">看範例報告</button></div>
+          <div><button style="font-family: var(--font-sans); background: var(--color-accent-light); color: #fff; border: 1.5px solid var(--color-accent-active); padding: 12.5px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer;">看範例報告</button></div>
+          <div><button disabled style="font-family: var(--font-sans); background: transparent; color: var(--color-text-tertiary); border: 1.5px solid var(--color-border-default); padding: 12.5px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: not-allowed;">看範例報告</button></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 120px repeat(4, 1fr); gap: 20px; align-items: center;">
+          <div style="font-size: 13px; font-weight: 600;">Ghost</div>
+          <div><button style="font-family: var(--font-sans); background: transparent; color: var(--color-text-secondary); border: none; padding: 14px 18px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer;">稍後再說</button></div>
+          <div><button style="font-family: var(--font-sans); background: var(--color-bg-surface); color: var(--color-text-primary); border: none; padding: 14px 18px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer;">稍後再說</button></div>
+          <div><button style="font-family: var(--font-sans); background: var(--color-border-default); color: var(--color-text-primary); border: none; padding: 14px 18px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer;">稍後再說</button></div>
+          <div><button disabled style="font-family: var(--font-sans); background: transparent; color: var(--color-text-tertiary); border: none; padding: 14px 18px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: not-allowed;">稍後再說</button></div>
+        </div>
+
+        <!-- Sizes -->
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border-subtle); display: flex; gap: 16px; align-items: center;">
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-right: 8px;">Sizes</div>
+          <button style="font-family: var(--font-sans); background: var(--color-accent-default); color: #fff; border: none; padding: 8px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; cursor: pointer;">SM</button>
+          <button style="font-family: var(--font-sans); background: var(--color-accent-default); color: #fff; border: none; padding: 12px 18px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; cursor: pointer;">MD</button>
+          <button style="font-family: var(--font-sans); background: var(--color-accent-default); color: #fff; border: none; padding: 16px 26px; border-radius: var(--radius-md); font-size: 15px; font-weight: 600; cursor: pointer;">LG</button>
+          <button style="font-family: var(--font-sans); background: var(--color-accent-default); color: #fff; border: none; padding: 20px 32px; border-radius: var(--radius-md); font-size: 17px; font-weight: 600; cursor: pointer;">XL · CTA</button>
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Card</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Default · Highlighted · Report (wood-grain)</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+          <!-- Default -->
+          <div style="background: #fff; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 24px;">
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">DEFAULT</div>
+            <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 400; margin-bottom: 6px;">主臥室</div>
+            <div style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">木地板 · 系統櫃 · 油漆</div>
+            <div style="margin-top: 16px; font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--color-text-primary);">$ 285,000</div>
+          </div>
+          <!-- Highlighted -->
+          <div style="background: #fff; border: 1px solid var(--color-border-default); border-left: 4px solid var(--color-accent-default); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm);">
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-accent-default); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">HIGHLIGHTED · 選取中</div>
+            <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 400; margin-bottom: 6px;">客廳</div>
+            <div style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">電視牆 · 天花板 · 燈具</div>
+            <div style="margin-top: 16px; font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--color-accent-default);">$ 420,000</div>
+          </div>
+          <!-- Report (wood-grain edge) -->
+          <div style="background: #fff; border-radius: var(--radius-lg); padding: 24px; position: relative; box-shadow: var(--shadow-md); border: 1px solid var(--color-border-default); background-image: linear-gradient(180deg, rgba(196,169,138,0.10) 0%, rgba(255,255,255,0) 40%);">
+            <div style="position: absolute; top: 0; left: 24px; right: 24px; height: 3px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); background: linear-gradient(90deg, #C4A98A 0%, #8B6F5C 30%, #5C4738 55%, #8B6F5C 80%, #C4A98A 100%);"></div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-accent-default); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; margin-top: 4px;">REPORT · 木紋質感</div>
+            <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 400; margin-bottom: 6px;">總預算估算</div>
+            <div style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">28 坪 · 日式無印 · 全屋翻新</div>
+            <div style="margin-top: 16px; font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--color-text-primary);">$ 1,180,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Input</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Text · Select · Slider — Default / Focus / Error / Disabled</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+          <!-- Text Default -->
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px;">房子坪數</label>
+            <input value="28" style="width: 100%; font-family: var(--font-sans); background: #fff; border: 1.5px solid var(--color-border-default); border-radius: var(--radius-md); padding: 12px 14px; font-size: 15px; color: var(--color-text-primary); outline: none;">
+            <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px;">Default</div>
+          </div>
+          <!-- Text Focus -->
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--color-accent-default); margin-bottom: 8px;">房子坪數</label>
+            <input value="28" style="width: 100%; font-family: var(--font-sans); background: #fff; border: 1.5px solid var(--color-accent-default); border-radius: var(--radius-md); padding: 12px 14px; font-size: 15px; color: var(--color-text-primary); outline: none; box-shadow: var(--shadow-focus);">
+            <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px;">Focus</div>
+          </div>
+          <!-- Text Error -->
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--color-error); margin-bottom: 8px;">房子坪數</label>
+            <input value="0" style="width: 100%; font-family: var(--font-sans); background: var(--color-error-bg); border: 1.5px solid var(--color-error); border-radius: var(--radius-md); padding: 12px 14px; font-size: 15px; color: var(--color-text-primary); outline: none;">
+            <div style="font-size: 11px; color: var(--color-error); margin-top: 6px;">請輸入大於 0 的數字</div>
+          </div>
+          <!-- Text Disabled -->
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--color-text-tertiary); margin-bottom: 8px;">房子坪數</label>
+            <input value="28" disabled style="width: 100%; font-family: var(--font-sans); background: var(--color-bg-surface); border: 1.5px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: 12px 14px; font-size: 15px; color: var(--color-text-tertiary); cursor: not-allowed;">
+            <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px;">Disabled</div>
+          </div>
+        </div>
+
+        <!-- Slider -->
+        <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--color-border-subtle);">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;">
+                <label style="font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">預算上限</label>
+                <div style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">$ 1,200,000</div>
+              </div>
+              <div style="position: relative; height: 6px; background: var(--color-border-subtle); border-radius: var(--radius-full);">
+                <div style="position: absolute; left: 0; top: 0; height: 100%; width: 60%; background: var(--color-accent-default); border-radius: var(--radius-full);"></div>
+                <div style="position: absolute; left: 60%; top: 50%; width: 20px; height: 20px; background: #fff; border: 2.5px solid var(--color-accent-default); border-radius: 50%; transform: translate(-50%, -50%); box-shadow: var(--shadow-sm);"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);"><span>$ 300k</span><span>$ 2,000k</span></div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;">
+                <label style="font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">坪數</label>
+                <div style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">28 坪</div>
+              </div>
+              <div style="position: relative; height: 6px; background: var(--color-border-subtle); border-radius: var(--radius-full);">
+                <div style="position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--color-accent-default); border-radius: var(--radius-full);"></div>
+                <div style="position: absolute; left: 40%; top: 50%; width: 20px; height: 20px; background: #fff; border: 2.5px solid var(--color-accent-default); border-radius: 50%; transform: translate(-50%, -50%); box-shadow: var(--shadow-sm);"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);"><span>10 坪</span><span>60 坪</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPLOAD ZONE -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Upload Zone</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Idle · Drag-over · Uploading · Success</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+          <!-- Idle -->
+          <div>
+            <div style="border: 2px dashed var(--color-border-default); border-radius: var(--radius-lg); padding: 32px 20px; text-align: center; background: var(--color-bg-primary); height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#A89E90" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <div style="font-size: 13px; color: var(--color-text-secondary); font-weight: 500;">拖放平面圖至此</div>
+              <div style="font-size: 11px; color: var(--color-text-tertiary);">PNG · JPG · PDF · 最大 10 MB</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); text-align: center; margin-top: 8px; letter-spacing: 0.1em;">IDLE</div>
+          </div>
+          <!-- Drag over -->
+          <div>
+            <div style="border: 2px solid var(--color-accent-default); border-radius: var(--radius-lg); padding: 32px 20px; text-align: center; background: var(--color-accent-pale); height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8B6F5C" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <div style="font-size: 13px; color: var(--color-accent-hover); font-weight: 600;">放開以上傳</div>
+              <div style="font-size: 11px; color: var(--color-accent-default);">1 個檔案</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); text-align: center; margin-top: 8px; letter-spacing: 0.1em;">DRAG-OVER</div>
+          </div>
+          <!-- Uploading -->
+          <div>
+            <div style="border: 1.5px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 24px 20px; background: #fff; height: 200px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 36px; height: 44px; background: var(--color-accent-pale); border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;">
+                  <div style="font-family: var(--font-mono); font-size: 9px; color: var(--color-accent-default); font-weight: 700;">PDF</div>
+                </div>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">格局圖-建案A.pdf</div>
+                  <div style="font-size: 11px; color: var(--color-text-tertiary);">3.4 MB · 上傳中</div>
+                </div>
+              </div>
+              <div>
+                <div style="height: 6px; background: var(--color-border-subtle); border-radius: var(--radius-full); overflow: hidden;">
+                  <div style="height: 100%; width: 62%; background: var(--color-accent-default); border-radius: var(--radius-full);"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary);"><span>62%</span><span>約 4 秒</span></div>
+              </div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); text-align: center; margin-top: 8px; letter-spacing: 0.1em;">UPLOADING</div>
+          </div>
+          <!-- Success -->
+          <div>
+            <div style="border: 1.5px solid var(--color-success); border-radius: var(--radius-lg); padding: 20px; background: var(--color-success-bg); height: 200px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div style="height: 100px; background: repeating-linear-gradient(45deg, #EDE8E0, #EDE8E0 6px, #E4DBCC 6px, #E4DBCC 12px); border-radius: var(--radius-sm); position: relative;">
+                <div style="position: absolute; inset: 12px; border: 1px solid rgba(139,111,92,0.4); background: rgba(247,243,238,0.6); border-radius: 3px;"></div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <div style="width: 20px; height: 20px; background: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--color-success);">上傳成功 · 已辨識 5 個房間</div>
+              </div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); text-align: center; margin-top: 8px; letter-spacing: 0.1em;">SUCCESS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRESS STEP -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Progress Step</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Done · Active · Inactive — Horizontal + Vertical</div>
+        </div>
+        <!-- Horizontal -->
+        <div style="padding: 16px 8px 24px; border-bottom: 1px solid var(--color-border-subtle); margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; gap: 0;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; width: 100px;">
+              <div style="width: 32px; height: 32px; background: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--color-text-primary);">坪數</div>
+            </div>
+            <div style="flex: 1; height: 2px; background: var(--color-success); margin: 0 -4px; align-self: center; margin-bottom: 24px;"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; width: 100px;">
+              <div style="width: 32px; height: 32px; background: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--color-text-primary);">區域</div>
+            </div>
+            <div style="flex: 1; height: 2px; background: var(--color-accent-default); margin: 0 -4px; align-self: center; margin-bottom: 24px;"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; width: 100px;">
+              <div style="width: 32px; height: 32px; background: var(--color-accent-default); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-mono); font-weight: 700; font-size: 13px; box-shadow: 0 0 0 4px rgba(139,111,92,0.16);">3</div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-accent-default);">風格</div>
+            </div>
+            <div style="flex: 1; height: 2px; background: var(--color-border-default); margin: 0 -4px; align-self: center; margin-bottom: 24px;"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; width: 100px;">
+              <div style="width: 32px; height: 32px; background: #fff; border: 1.5px solid var(--color-border-default); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-text-tertiary); font-family: var(--font-mono); font-weight: 700; font-size: 13px;">4</div>
+              <div style="font-size: 12px; font-weight: 500; color: var(--color-text-tertiary);">預算</div>
+            </div>
+          </div>
+        </div>
+        <!-- Vertical -->
+        <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px;">
+          <div style="display: flex; flex-direction: column; gap: 20px; position: relative;">
+            <div style="display: flex; gap: 14px;">
+              <div style="width: 24px; height: 24px; background: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div style="font-size: 13px; font-weight: 600;">上傳平面圖</div><div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px;">已完成 · 5 個房間</div></div>
+            </div>
+            <div style="display: flex; gap: 14px;">
+              <div style="width: 24px; height: 24px; background: var(--color-accent-default); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1; box-shadow: 0 0 0 4px rgba(139,111,92,0.16);"><div style="width: 8px; height: 8px; background: #fff; border-radius: 50%;"></div></div>
+              <div><div style="font-size: 13px; font-weight: 700; color: var(--color-accent-default);">確認坪數與區域</div><div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 2px;">進行中</div></div>
+            </div>
+            <div style="display: flex; gap: 14px;">
+              <div style="width: 24px; height: 24px; background: #fff; border: 1.5px solid var(--color-border-default); border-radius: 50%; flex-shrink: 0; z-index: 1;"></div>
+              <div><div style="font-size: 13px; font-weight: 500; color: var(--color-text-tertiary);">選擇風格與預算</div></div>
+            </div>
+            <div style="display: flex; gap: 14px;">
+              <div style="width: 24px; height: 24px; background: #fff; border: 1.5px solid var(--color-border-default); border-radius: 50%; flex-shrink: 0; z-index: 1;"></div>
+              <div><div style="font-size: 13px; font-weight: 500; color: var(--color-text-tertiary);">查看估算報告</div></div>
+            </div>
+            <div style="position: absolute; left: 11px; top: 22px; bottom: 22px; width: 2px; background: var(--color-border-subtle); z-index: 0;"></div>
+          </div>
+          <div></div>
+        </div>
+      </div>
+
+      <!-- TAG / BADGE -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Tag & Badge</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Phase · Status · Confidence</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">PHASE</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+              <span style="background: var(--color-accent-pale); color: var(--color-accent-default); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full);">拆除</span>
+              <span style="background: var(--color-info-bg); color: var(--color-info); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full);">水電</span>
+              <span style="background: var(--color-warning-bg); color: var(--color-warning); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full);">木作</span>
+              <span style="background: var(--color-success-bg); color: var(--color-success); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full);">油漆</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">STATUS</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+              <span style="background: var(--color-success-bg); color: var(--color-success); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; background: var(--color-success); border-radius: 50%;"></span>已完成</span>
+              <span style="background: var(--color-accent-pale); color: var(--color-accent-default); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; background: var(--color-accent-default); border-radius: 50%;"></span>進行中</span>
+              <span style="background: var(--color-bg-surface); color: var(--color-text-tertiary); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; background: var(--color-text-tertiary); border-radius: 50%;"></span>未開始</span>
+              <span style="background: var(--color-error-bg); color: var(--color-error); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; background: var(--color-error); border-radius: 50%;"></span>需注意</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">CONFIDENCE · 信心區間</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; align-items: baseline; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">$ 285,000</span><span style="background: var(--color-success-bg); color: var(--color-success); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-full); letter-spacing: 0.06em;">HIGH · ±5%</span></div>
+              <div style="display: flex; align-items: baseline; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">$ 148,000</span><span style="background: var(--color-warning-bg); color: var(--color-warning); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-full); letter-spacing: 0.06em;">MED · ±15%</span></div>
+              <div style="display: flex; align-items: baseline; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">$ 62,000</span><span style="background: var(--color-error-bg); color: var(--color-error); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-full); letter-spacing: 0.06em;">LOW · ±30%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLTIP WALKTHROUGH -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Tooltip · Walkthrough</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Bottom · Top · Right — 帶步驟指示</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 40px 20px; background: var(--color-bg-primary); border-radius: var(--radius-md);">
+          <!-- bottom -->
+          <div style="position: relative; padding-top: 40px;">
+            <div style="position: absolute; left: 50%; top: -12px; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid var(--color-bg-inverse);"></div>
+            <div style="background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: 18px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-accent-light); letter-spacing: 0.12em;">STEP 1 / 4</div>
+                <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(247,243,238,0.5); cursor: pointer;">跳過</div>
+              </div>
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">先上傳平面圖</div>
+              <div style="font-size: 12px; color: rgba(247,243,238,0.7); line-height: 1.6;">拖曳建案格局圖到虛線框，我們會自動辨識房間分佈。</div>
+              <div style="display: flex; gap: 4px; margin-top: 14px;">
+                <div style="width: 20px; height: 3px; background: var(--color-accent-light); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="flex: 1;"></div>
+                <button style="background: var(--color-accent-light); color: var(--color-text-primary); border: none; padding: 6px 14px; border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;">下一步</button>
+              </div>
+            </div>
+          </div>
+          <!-- top -->
+          <div style="position: relative; padding-bottom: 40px;">
+            <div style="background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: 18px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-accent-light); letter-spacing: 0.12em;">STEP 2 / 4</div>
+                <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(247,243,238,0.5); cursor: pointer;">跳過</div>
+              </div>
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">確認坪數</div>
+              <div style="font-size: 12px; color: rgba(247,243,238,0.7); line-height: 1.6;">如果 AI 辨識結果不準，可以手動調整每個房間的坪數。</div>
+              <div style="display: flex; gap: 4px; margin-top: 14px; align-items: center;">
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: var(--color-accent-light); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="flex: 1;"></div>
+                <button style="background: transparent; color: rgba(247,243,238,0.6); border: none; padding: 6px 10px; font-family: var(--font-sans); font-size: 12px; cursor: pointer;">上一步</button>
+                <button style="background: var(--color-accent-light); color: var(--color-text-primary); border: none; padding: 6px 14px; border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;">下一步</button>
+              </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid var(--color-bg-inverse);"></div>
+          </div>
+          <!-- right -->
+          <div style="position: relative; padding-left: 20px;">
+            <div style="position: absolute; left: 10px; top: 32px; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-right: 10px solid var(--color-bg-inverse);"></div>
+            <div style="background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: 18px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-accent-light); letter-spacing: 0.12em;">STEP 4 / 4</div>
+                <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(247,243,238,0.5); cursor: pointer;">跳過</div>
+              </div>
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">看你的報告</div>
+              <div style="font-size: 12px; color: rgba(247,243,238,0.7); line-height: 1.6;">大約 30 秒後你會收到一份可分享的估算報告。</div>
+              <div style="display: flex; gap: 4px; margin-top: 14px; align-items: center;">
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: rgba(247,243,238,0.2); border-radius: 2px;"></div>
+                <div style="width: 20px; height: 3px; background: var(--color-accent-light); border-radius: 2px;"></div>
+                <div style="flex: 1;"></div>
+                <button style="background: var(--color-accent-light); color: var(--color-text-primary); border: none; padding: 6px 14px; border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;">開始</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL -->
+      <div style="background: var(--color-bg-elevated); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 32px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px;">
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px;">Modal · Bottom Sheet</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary);">Center · Bottom slide-in</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <!-- Center modal -->
+          <div style="background: var(--color-bg-primary); border-radius: var(--radius-md); padding: 40px; display: flex; align-items: center; justify-content: center;">
+            <div style="background: #fff; border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 340px; box-shadow: var(--shadow-lg); position: relative;">
+              <div style="position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: var(--color-text-tertiary); cursor: pointer;">×</div>
+              <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 400; margin-bottom: 8px;">儲存這份報告</div>
+              <div style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 20px;">登入後可以永久保存，並在手機上隨時查看。</div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button style="width: 100%; background: #fff; border: 1.5px solid var(--color-border-default); padding: 12px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer;">以 Google 登入</button>
+                <button style="width: 100%; background: #06C755; color: #fff; border: none; padding: 12px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer;">以 LINE 登入</button>
+              </div>
+            </div>
+          </div>
+          <!-- Bottom sheet -->
+          <div style="background: var(--color-bg-primary); border-radius: var(--radius-md); padding: 40px 20px 0; display: flex; align-items: flex-end; justify-content: center; min-height: 260px;">
+            <div style="background: #fff; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 24px; width: 100%; box-shadow: var(--shadow-lg);">
+              <div style="width: 40px; height: 4px; background: var(--color-border-default); border-radius: var(--radius-full); margin: 0 auto 16px;"></div>
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 44px; height: 44px; background: var(--color-accent-pale); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B6F5C" stroke-width="1.75"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                </div>
+                <div style="flex: 1;">
+                  <div style="font-size: 14px; font-weight: 600;">儲存這份報告</div>
+                  <div style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px;">登入後永久保存</div>
+                </div>
+                <button style="background: var(--color-accent-default); color: #fff; border: none; padding: 10px 16px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer;">登入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ SECTION 5: ELEVATION ============ -->
+    <section>
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px;">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent-default); letter-spacing: 0.1em;">05</div>
+        <h2 style="font-family: var(--font-serif); font-weight: 400; font-size: 30px; letter-spacing: -0.01em; margin: 0;">Elevation</h2>
+        <div style="flex: 1; height: 1px; background: var(--color-border-subtle);"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+        <div style="background: #fff; padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-xs); text-align: center;"><div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em;">SHADOW-XS</div><div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 6px;">Table row hover</div></div>
+        <div style="background: #fff; padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); text-align: center;"><div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em;">SHADOW-SM</div><div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 6px;">Card default</div></div>
+        <div style="background: #fff; padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-md); text-align: center;"><div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em;">SHADOW-MD</div><div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 6px;">Button hover</div></div>
+        <div style="background: #fff; padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); text-align: center;"><div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.1em;">SHADOW-LG</div><div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 6px;">Modal / dropdown</div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer style="max-width: 1296px; margin: 96px auto 0; padding-top: 40px; border-top: 1px solid var(--color-border-default); display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <div style="font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--color-text-primary);">RoomIQ<span style="color: var(--color-accent-default);">.</span></div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px;">Design System v1.0 · 2026</div>
+    </div>
+    <div style="font-size: 12px; color: var(--color-text-secondary);">All tokens exposed as CSS Variables in <code style="font-family: var(--font-mono); background: var(--color-bg-surface); padding: 2px 6px; border-radius: 3px;">:root</code>.</div>
+  </footer>
+</div>
+</x-dc>
+</body>
+</html>
